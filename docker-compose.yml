@@ -1,0 +1,106 @@
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    ports:
+      - "8080:8080"        # Web UI
+      - "6881:6881"        # TCP torrent port
+      - "6881:6881/udp"    # UDP torrent port
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Kolkata
+      - WEBUI_PORT=8080
+    volumes:
+      - /home/sdk/homelab/config/qbittorrent:/config
+      - /mnt/media/downloads:/downloads
+    restart: unless-stopped
+
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    ports:
+      - "7878:7878"        # Web UI
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/sdk/homelab/config/radarr:/config
+      - /mnt/media/movies:/movies
+      - /mnt/media/downloads:/downloads
+    depends_on:
+      - qbittorrent
+    restart: unless-stopped
+
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    ports:
+      - "8989:8989"        # Web UI
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/sdk/homelab/config/sonarr:/config
+      - /mnt/media/tv:/tv
+      - /mnt/media/downloads:/downloads
+    depends_on:
+      - qbittorrent
+    restart: unless-stopped
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    ports:
+      - "9696:9696"        # Web UI
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/sdk/homelab/config/prowlarr:/config
+    restart: unless-stopped
+
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    ports:
+      - "8096:8096"        # Web UI
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Kolkata
+    volumes:
+      - /home/sdk/homelab/config/jellyfin:/config
+      - /mnt/media/movies:/data/movies
+      - /mnt/media/tv:/data/tvshows
+      - /mnt/media/music:/data/music
+    restart: unless-stopped
+
+  homarr:
+    image: ghcr.io/ajnart/homarr:latest
+    container_name: homarr
+    ports:
+      - "7575:7575"
+    environment:
+      - TZ=Asia/Kolkata
+      - DISABLE_UPGRADE_MODAL=true
+    volumes:
+      - /home/sdk/homelab/config/homarr/configs:/app/data/configs
+      - /home/sdk/homelab/config/homarr/icons:/app/public/icons
+    restart: unless-stopped
+
+  jellyseerr:
+    image: fallenbagel/jellyseerr:latest
+    container_name: jellyseerr
+    ports:
+      - "5055:5055" # Web UI
+    environment:
+      - LOG_LEVEL=info
+      - TZ=Asia/Kolkata
+      - JELLYFIN_TYPE=jellyfin
+    volumes:
+      - /home/sdk/homelab/config/jellyseerr:/app/config
+    restart: unless-stopped
