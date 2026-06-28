@@ -13,7 +13,7 @@ services:
       - WEBUI_PORT=8080
     volumes:
       - /home/sdk/homelab/config/qbittorrent:/config
-      - /mnt/media/downloads:/downloads
+      - /mnt/media:/data
     restart: unless-stopped
 
   radarr:
@@ -27,8 +27,7 @@ services:
       - TZ=Asia/Kolkata
     volumes:
       - /home/sdk/homelab/config/radarr:/config
-      - /mnt/media/movies:/movies
-      - /mnt/media/downloads:/downloads
+      - /mnt/media:/data
     depends_on:
       - qbittorrent
     restart: unless-stopped
@@ -44,8 +43,7 @@ services:
       - TZ=Asia/Kolkata
     volumes:
       - /home/sdk/homelab/config/sonarr:/config
-      - /mnt/media/tv:/tv
-      - /mnt/media/downloads:/downloads
+      - /mnt/media:/data
     depends_on:
       - qbittorrent
     restart: unless-stopped
@@ -74,9 +72,7 @@ services:
       - TZ=Asia/Kolkata
     volumes:
       - /home/sdk/homelab/config/jellyfin:/config
-      - /mnt/media/movies:/data/movies
-      - /mnt/media/tv:/data/tvshows
-      - /mnt/media/music:/data/music
+      - /mnt/media:/data
     restart: unless-stopped
 
   homarr:
