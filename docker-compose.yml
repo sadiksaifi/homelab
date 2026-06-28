@@ -96,7 +96,7 @@ services:
     restart: unless-stopped
 
   jellyseerr:
-    image: fallenbagel/jellyseerr:latest
+    image: ghcr.io/seerr-team/seerr:latest
     container_name: jellyseerr
     ports:
       - "5055:5055" # Web UI
@@ -104,6 +104,7 @@ services:
       - LOG_LEVEL=info
       - TZ=Asia/Kolkata
       - JELLYFIN_TYPE=jellyfin
+      - PORT=5055
     volumes:
       - /home/sdk/homelab/config/jellyseerr:/app/config
     restart: unless-stopped
