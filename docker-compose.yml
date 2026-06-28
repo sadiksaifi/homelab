@@ -87,9 +87,12 @@ services:
     environment:
       - TZ=Asia/Kolkata
       - DISABLE_UPGRADE_MODAL=true
+      - PORT=7575
     volumes:
       - /home/sdk/homelab/config/homarr/configs:/app/data/configs
       - /home/sdk/homelab/config/homarr/icons:/app/public/icons
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://$${HOSTNAME}:$${PORT} || exit 1"]
     restart: unless-stopped
 
   jellyseerr:
