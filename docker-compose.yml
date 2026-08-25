@@ -75,20 +75,17 @@ services:
       - /mnt/media:/data
     restart: unless-stopped
 
-  homarr:
-    image: ghcr.io/ajnart/homarr:latest
-    container_name: homarr
+  glance:
+    image: glanceapp/glance:latest
+    container_name: glance
     ports:
-      - "7575:7575"
+      - "7575:8080"
     environment:
-      - TZ=Asia/Kolkata
-      - DISABLE_UPGRADE_MODAL=true
-      - PORT=7575
+      TZ: Asia/Kolkata
+      SERVER_HOST: "${SERVER_HOST:-homelab}"
     volumes:
-      - /home/sdk/homelab/config/homarr/configs:/app/data/configs
-      - /home/sdk/homelab/config/homarr/icons:/app/public/icons
-    healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://$${HOSTNAME}:$${PORT} || exit 1"]
+      - /home/sdk/homelab/config/glance:/app/config
+      - /mnt/media:/mnt/media:ro
     restart: unless-stopped
 
   jellyseerr:
