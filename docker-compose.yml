@@ -101,3 +101,18 @@ services:
     volumes:
       - /home/sdk/homelab/config/jellyseerr:/app/config
     restart: unless-stopped
+
+  adguardhome:
+    image: adguard/adguardhome:v1.0.0
+    container_name: adguardhome
+    ports:
+      - "10.0.0.205:53:53/tcp"
+      - "10.0.0.205:53:53/udp"
+      - "10.0.0.205:3000:3000/tcp"
+      # Tailnet dashboard on homelab
+      # sudo tailscale serve --bg --https=443 http://127.0.0.1:3000
+      - "127.0.0.1:3000:3000/tcp"
+    volumes:
+      - /home/sdk/homelab/config/adguardhome/conf:/opt/adguardhome/conf
+      - /home/sdk/homelab/config/adguardhome/work:/opt/adguardhome/work
+    restart: unless-stopped
